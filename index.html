@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Medicine Usage with Health Tips</title>
+<link rel="stylesheet" href="styles.css">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="pharmacy-bg">
+    <div class="pharmacy-item">💉</div>
+    <div class="pharmacy-item">🧪</div>
+    <div class="pharmacy-item">🏥</div>
+    <div class="pharmacy-item">⚕️</div>
+    <div class="pharmacy-item">🔬</div>
+    <div class="pharmacy-item">💊</div>
+    <div class="pharmacy-item">🩺</div>
+    <div class="pharmacy-item">🧬</div>
+  </div>
+  <div class="container">
+    <h1>Welcome to <span style="font-weight:bold; color:#27ae60;">M</span>edicine Usage..!</h1>
+
+    <div class="search-bar">
+      <label for="search">Search bar</label>
+      <input type="text" id="search" name="search" placeholder="Enter medicine/syrup/health issue..!" />
+    </div>
+
+    <div class="medicine-health-section">
+      <div class="medicine-health-issues">
+        <label for="medicine-health" class="dropdown-label">Medicine for Health Issues</label>
+        <select id="medicine-health" name="medicine-health" size="12" aria-label="Medicine for Health Issue">
+          <option value="cold">Cold & Flu - Paracetamol, Cough Syrup</option>
+          <option value="fever">Fever - Ibuprofen, Paracetamol</option>
+          <option value="headache">Headache - Aspirin, Acetaminophen</option>
+          <option value="cough">Cough - Dextromethorphan, Honey Syrup</option>
+          <option value="stomach">Stomach Pain - Antacids, Simethicone</option>
+          <option value="allergy">Allergy - Antihistamines, Loratadine</option>
+          <option value="infection">Infection - Antibiotics (Consult Doctor)</option>
+          <option value="skin">Skin Problems - Hydrocortisone Cream</option>
+          <option value="diabetes">Diabetes - Metformin, Insulin</option>
+          <option value="hypertension">High Blood Pressure - ACE Inhibitors</option>
+          <option value="asthma">Asthma - Inhalers, Bronchodilators</option>
+          <option value="arthritis">Arthritis - NSAIDs, Topical Creams</option>
+          <option value="depression">Depression - Antidepressants (Consult Doctor)</option>
+          <option value="anxiety">Anxiety - Anti-anxiety medications (Consult Doctor)</option>
+          <option value="migraine">Migraine - Triptans, Pain relievers</option>
+          <option value="insomnia">Insomnia - Sleep aids (Short-term use)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Search Results Section -->
+    <div class="search-results" id="searchResults" style="display: none;">
+      <h3>Search Results</h3>
+      <div id="resultsContent"></div>
+    </div>
+
+    <!-- Medicine Details Modal -->
+    <div class="modal" id="medicineModal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <div id="modalContent"></div>
+      </div>
+    </div>
+
+    <section class="health-tips" aria-label="Health Tips">
+      <h2>Health Tips (Click for info)</h2>
+
+      <div class="tip">
+        <input type="checkbox" id="tip1" />
+        <label for="tip1"><i class="fas fa-tint"></i> Stay Hydrated</label>
+        <div class="tip-content">
+          Drinking at least 8 glasses of water daily helps maintain bodily functions and prevents dehydration. Water helps transport nutrients, regulate body temperature, and flush out toxins.
+        </div>
+      </div>
+
+      <div class="tip">
+        <input type="checkbox" id="tip2" />
+        <label for="tip2"><i class="fas fa-running"></i> Regular Exercise</label>
+        <div class="tip-content">
+          Exercise boosts immunity, improves mood, and helps maintain a healthy weight. Aim for at least 30 minutes of moderate activity daily like walking, swimming, or cycling.
+        </div>
+      </div>
+
+      <div class="tip">
+        <input type="checkbox" id="tip3" />
+        <label for="tip3"><i class="fas fa-apple-alt"></i> Balanced Diet</label>
+        <div class="tip-content">
+          Eat a variety of foods including fruits, vegetables, proteins, and whole grains for overall wellness. Include colorful fruits and vegetables to get essential vitamins and minerals.
+        </div>
+      </div>
+
+      <div class="tip">
+        <input type="checkbox" id="tip4" />
+        <label for="tip4"><i class="fas fa-bed"></i> Get Enough Sleep</label>
+        <div class="tip-content">
+          Aim for 7-9 hours of quality sleep to help your body repair and rejuvenate. Good sleep improves memory, immune function, and overall mental health.
+        </div>
+      </div>
+
+      <div class="tip">
+        <input type="checkbox" id="tip5" />
+        <label for="tip5"><i class="fas fa-ban"></i> Avoid Smoking</label>
+        <div class="tip-content">
+          Smoking damages lungs and increases risk of many diseases. Quitting improves health drastically and reduces risk of heart disease, stroke, and cancer.
+        </div>
+      </div>
+
+      <div class="tip">
+        <input type="checkbox" id="tip6" />
+        <label for="tip6"><i class="fas fa-heartbeat"></i> Manage Stress</label>
+        <div class="tip-content">
+          Practice relaxation techniques like deep breathing, meditation, or yoga. Chronic stress can weaken immunity and lead to various health problems.
+        </div>
+      </div>
+
+      <div class="tip">
+        <input type="checkbox" id="tip7" />
+        <label for="tip7"><i class="fas fa-hands-wash"></i> Maintain Hygiene</label>
+        <div class="tip-content">
+          Wash hands frequently with soap for at least 20 seconds. Keep your living space clean and maintain good personal hygiene to prevent infections.
+        </div>
+      </div>
+
+      <div class="tip">
+        <input type="checkbox" id="tip8" />
+        <label for="tip8"><i class="fas fa-sun"></i> Get Sunlight</label>
+        <div class="tip-content">
+          Spend 15-20 minutes in sunlight daily for vitamin D synthesis. This helps maintain bone health and boosts immune system function.
+        </div>
+      </div>
+
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

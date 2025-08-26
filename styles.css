@@ -1,0 +1,518 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 30px 10px;
+    overflow-x: hidden;
+}
+
+/* Animated pharmacy themed background */
+body::before {
+    content: "💊";
+    position: fixed;
+    top: 10%;
+    left: 15%;
+    font-size: 3rem;
+    animation: float 8s ease-in-out infinite;
+    z-index: -1;
+    opacity: 0.2;
+}
+
+body::after {
+    content: "🩺";
+    position: fixed;
+    top: 70%;
+    right: 20%;
+    font-size: 4rem;
+    animation: float 10s ease-in-out infinite reverse;
+    z-index: -1;
+    opacity: 0.15;
+}
+
+/* Additional floating pharmacy items */
+.pharmacy-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.pharmacy-item {
+    position: absolute;
+    font-size: 2.5rem;
+    opacity: 0.1;
+    animation: floatPharmacy 12s ease-in-out infinite;
+}
+
+.pharmacy-item:nth-child(1) {
+    content: "💉";
+    top: 20%;
+    left: 80%;
+    animation-delay: 0s;
+}
+
+.pharmacy-item:nth-child(2) {
+    content: "🧪";
+    top: 60%;
+    left: 10%;
+    animation-delay: 2s;
+}
+
+.pharmacy-item:nth-child(3) {
+    content: "🏥";
+    top: 30%;
+    right: 10%;
+    animation-delay: 4s;
+}
+
+.pharmacy-item:nth-child(4) {
+    content: "⚕️";
+    bottom: 20%;
+    left: 70%;
+    animation-delay: 6s;
+}
+
+.pharmacy-item:nth-child(5) {
+    content: "🔬";
+    top: 80%;
+    right: 60%;
+    animation-delay: 8s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-15px) rotate(90deg);
+    }
+    50% {
+        transform: translateY(-30px) rotate(180deg);
+    }
+    75% {
+        transform: translateY(-15px) rotate(270deg);
+    }
+}
+
+@keyframes floatPharmacy {
+    0%, 100% {
+        transform: translateY(0px) translateX(0px) rotate(0deg);
+        opacity: 0.1;
+    }
+    25% {
+        transform: translateY(-20px) translateX(10px) rotate(90deg);
+        opacity: 0.2;
+    }
+    50% {
+        transform: translateY(-40px) translateX(-10px) rotate(180deg);
+        opacity: 0.15;
+    }
+    75% {
+        transform: translateY(-20px) translateX(5px) rotate(270deg);
+        opacity: 0.25;
+    }
+}
+
+@keyframes pulse {
+    0% {transform: scale(1) rotate(0deg);}
+    100% {transform: scale(1.1) rotate(360deg);}
+}
+
+.container {
+    background: #ffffffee;
+    max-width: 600px;
+    border-radius: 30px;
+    padding: 30px 35px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    width: 100%;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+/* Search bar */
+.search-bar {
+    margin-bottom: 30px;
+}
+.search-bar label {
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 8px;
+    display: block;
+    color: #34495e;
+}
+.search-bar input {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 16px;
+    border: 2px solid #27ae60;
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+.search-bar input:focus {
+    border-color: #2ecc71;
+}
+
+/* Medicine health section */
+.medicine-health-section {
+    margin-bottom: 30px;
+}
+
+.medicine-health-issues {
+    width: 100%;
+}
+
+label.dropdown-label {
+    font-weight: 600;
+    color: #34495e;
+    margin-bottom: 8px;
+    display: block;
+}
+
+select, button {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: 2px solid #27ae60;
+    background: white;
+    cursor: pointer;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+select:hover, button:hover {
+    background-color: #2ecc71;
+    color: white;
+    border-color: #27ae60;
+}
+
+/* Scan button style */
+button {
+    background-color: #27ae60;
+    color: white;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+button:hover {
+    background-color: #2ecc71;
+}
+
+/* Medicine for health issues expanded */
+.medicine-health-issues select {
+    max-height: 300px;
+    min-height: 250px;
+}
+
+/* Health tips section */
+.health-tips {
+    margin-top: 35px;
+}
+
+.health-tips h2 {
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+/* Using checkbox hack for show/hide info */
+.tip {
+    border: 2px solid #27ae60;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    padding: 15px 20px;
+    cursor: pointer;
+    user-select: none;
+    background: #dff9fb;
+    transition: background-color 0.3s ease;
+}
+
+.tip:hover {
+    background-color: #b2f7ef;
+}
+
+.tip input {
+    display: none;
+}
+
+.tip label {
+    font-weight: 600;
+    font-size: 18px;
+    color: #27ae60;
+    display: block;
+    cursor: pointer;
+}
+
+.tip label i {
+    margin-right: 8px;
+    color: #2ecc71;
+}
+
+.tip-content {
+    max-height: 0;
+    overflow: hidden;
+    color: #34495e;
+    font-size: 15px;
+    margin-top: 10px;
+    line-height: 1.5;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+}
+
+.tip input:checked ~ .tip-content {
+    max-height: 200px;
+    padding-top: 10px;
+}
+
+/* Search Results */
+.search-results {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    padding: 2rem;
+    margin-top: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.search-results h3 {
+    color: #2c3e50;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    font-weight: 700;
+}
+
+.result-item {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    border-left: 4px solid #27ae60;
+    transition: all 0.3s ease;
+}
+
+.result-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.result-item h4 {
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.result-item p {
+    color: #34495e;
+    margin-bottom: 0.5rem;
+    line-height: 1.5;
+}
+
+.dosage-info {
+    background: rgba(39, 174, 96, 0.1);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: 1rem;
+    border-left: 3px solid #27ae60;
+}
+
+.dosage-info h5 {
+    color: #27ae60;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.age-group {
+    margin-bottom: 0.5rem;
+    padding: 0.3rem 0;
+}
+
+.age-group strong {
+    color: #2c3e50;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background-color: white;
+    margin: 5% auto;
+    padding: 2rem;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+    animation: modalSlideIn 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes modalSlideIn {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.close {
+    color: #95a5a6;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    position: absolute;
+    right: 1rem;
+    top: 1rem;
+    transition: color 0.3s ease;
+}
+
+.close:hover {
+    color: #2c3e50;
+}
+
+
+/* Home Remedies Section */
+.home-remedies {
+    background: rgba(241, 196, 15, 0.1);
+    border-radius: 10px;
+    padding: 1rem;
+    margin-top: 1rem;
+    border-left: 4px solid #f1c40f;
+}
+
+.home-remedies h5 {
+    color: #f39c12;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+}
+
+.home-remedies ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.home-remedies li {
+    color: #2c3e50;
+    margin-bottom: 0.3rem;
+    padding-left: 1rem;
+    position: relative;
+    line-height: 1.4;
+}
+
+.home-remedies li:before {
+    content: "🌿";
+    position: absolute;
+    left: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    body {
+        padding: 15px 5px;
+    }
+
+    .container {
+        padding: 20px 25px;
+        max-width: 100%;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    .side-options {
+        flex-direction: column;
+    }
+
+    .side-options > div {
+        flex: 1 1 100%;
+    }
+
+    .medicine-health-issues select {
+        size: 6;
+    }
+
+    .modal-content {
+        margin: 10% auto;
+        width: 95%;
+        padding: 1.5rem;
+    }
+
+    .search-bar input {
+        font-size: 14px;
+    }
+
+    select, button {
+        font-size: 14px;
+        padding: 10px 12px;
+    }
+}
+
+/* Additional Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.6s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.slide-in {
+    animation: slideIn 0.5s ease;
+}
